@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doc Video Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308111d'/%3E%3Cpath d='M8 18c4-8 12-8 16 0' stroke='%237cf0d1' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%23ffb067'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-shell" aria-hidden="true">
+      <div class="gradient gradient-a"></div>
+      <div class="gradient gradient-b"></div>
+      <div class="grid-mask"></div>
+    </div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-first documentary motion workflow</p>
+          <h1>Doc Video Studio</h1>
+          <p class="hero-text">
+            Shape a documentary-style video brief, generate a strong Codex or
+            Remotion prompt, export a ready-to-use <code>props.json</code>, and
+            sanity-check whether this laptop is a good render machine.
+          </p>
+          <div class="hero-pills">
+            <span class="pill pill-positive">No API required for local use</span>
+            <span class="pill">Built for 1080p explainers</span>
+            <span class="pill">Anti-gravity inspired visual system</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="status-label">Current mode</p>
+          <h2>Prompt-driven motion design</h2>
+          <p>
+            Use this when you want the speed of an agent, but still want control
+            over voice, pacing, scene beats, and render constraints.
+          </p>
+          <dl class="hero-stats">
+            <div>
+              <dt>Best for</dt>
+              <dd>Titles, maps, timelines, quote cards, lower thirds</dd>
+            </div>
+            <div>
+              <dt>Weakest at</dt>
+              <dd>Final edit taste, b-roll selection, sound design</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <section class="workspace-shell">
+        <div class="workspace-tab-row" role="tablist" aria-label="Studio workspace">
+          <button
+            class="workspace-tab is-active"
+            data-workspace-tab="plan"
+            type="button"
+          >
+            Brief
+          </button>
+          <button class="workspace-tab" data-workspace-tab="preview" type="button">
+            Preview
+          </button>
+          <button class="workspace-tab" data-workspace-tab="outputs" type="button">
+            Outputs
+          </button>
+          <button class="workspace-tab" data-workspace-tab="machine" type="button">
+            Machine
+          </button>
+        </div>
+
+        <section class="workspace-panel is-active" data-workspace-panel="plan">
+          <div class="workspace-grid planning-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Video brief</p>
+              <h2>Build the story spine</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="ghost-button" id="import-project" type="button">
+                Import project
+              </button>
+              <button class="ghost-button" id="export-project" type="button">
+                Export project
+              </button>
+              <button class="ghost-button" id="reset-demo" type="button">
+                Reset demo
+              </button>
+              <button class="primary-button" id="create-blueprint" type="button">
+                Create video
+              </button>
+            </div>
+          </div>
+          <input
+            id="import-project-file"
+            type="file"
+            accept=".json,application/json"
+            hidden
+          />
+          <p
+            id="project-transfer-status"
+            class="transfer-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <form id="brief-form" class="brief-form">
+            <label>
+              Project title
+              <input id="project-title" name="projectTitle" type="text" />
+            </label>
+
+            <label>
+              Core thesis
+              <textarea id="core-thesis" name="coreThesis" rows="3"></textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Duration
+                <select id="duration" name="duration">
+                  <option value="45">45 seconds</option>
+                  <option value="60">60 seconds</option>
+                  <option value="90">90 seconds</option>
+                  <option value="120">2 minutes</option>
+                  <option value="180">3 minutes</option>
+                </select>
+              </label>
+
+              <label>
+                Aspect ratio
+                <select id="aspect-ratio" name="aspectRatio">
+                  <option value="16:9">16:9 documentary landscape</option>
+                  <option value="9:16">9:16 vertical explainers</option>
+                  <option value="1:1">1:1 social cutdown</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Style preset
+                <select id="style-preset" name="stylePreset">
+                  <option value="Signal Desk">Signal Desk</option>
+                  <option value="Museum Archive">Museum Archive</option>
+                  <option value="Field Notes">Field Notes</option>
+                  <option value="Atlas Broadcast">Atlas Broadcast</option>
+                </select>
+              </label>
+
+              <label>
+                Motion profile
+                <select id="motion-profile" name="motionProfile">
+                  <option value="Measured">Measured</option>
+                  <option value="Assertive">Assertive</option>
+                  <option value="Slow burn">Slow burn</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Render preset
+              <select id="render-preset" name="renderPreset">
+                <option value="720p-performance">
+                  720p Performance (Recommended for this laptop)
+                </option>
+                <option value="1080p-standard">1080p Standard</option>
+                <option value="1080p-final">1080p Final</option>
+              </select>
+              <span class="field-note">
+                Performance mode keeps previews and renders lighter while you
+                build the documentary sequence.
+              </span>
+            </label>
+
+            <label>
+              Narration or outline
+              <textarea
+                id="narration"
+                name="narration"
+                rows="7"
+              ></textarea>
+            </label>
+
+            <label>
+              Key facts or proof points
+              <textarea
+                id="key-facts"
+                name="keyFacts"
+                rows="4"
+              ></textarea>
+            </label>
+          </form>
+        </section>
+
+        <section class="panel scenes-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Scenes</p>
+              <h2>Direct the sequence</h2>
+            </div>
+            <button class="primary-button" id="add-scene" type="button">
+              Add scene
+            </button>
+          </div>
+
+          <div id="scene-list" class="scene-list"></div>
+        </section>
+          </div>
+        </section>
+
+        <section class="workspace-panel" data-workspace-panel="preview">
+          <div class="workspace-grid preview-workspace-grid">
+            <section class="panel video-preview-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">Video preview</p>
+                  <h2>Play the scene flow</h2>
+                </div>
+                <div class="panel-actions">
+                  <button class="ghost-button" id="preview-prev-scene" type="button">
+                    Prev scene
+                  </button>
+                  <button class="primary-button" id="preview-play-toggle" type="button">
+                    Play preview
+                  </button>
+                  <button class="ghost-button" id="preview-next-scene" type="button">
+                    Next scene
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-stage">
+                <article class="video-screen">
+                  <div class="video-screen-top">
+                    <span id="video-preview-preset" class="pill"></span>
+                    <span id="video-preview-scene-count" class="pill"></span>
+                  </div>
+
+                  <div class="video-screen-body">
+                    <p id="video-preview-kicker" class="video-kicker"></p>
+                    <h3 id="video-preview-title" class="video-preview-title"></h3>
+                    <p id="video-preview-purpose" class="video-preview-purpose"></p>
+                  </div>
+
+                  <div class="video-screen-bottom">
+                    <div class="video-meta-block">
+                      <p class="video-meta-label">Visual cue</p>
+                      <p id="video-preview-visual" class="video-meta-copy"></p>
+                    </div>
+                    <div class="video-meta-block">
+                      <p class="video-meta-label">Preview timing</p>
+                      <p id="video-preview-runtime" class="video-meta-copy"></p>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="video-stage-footer">
+                  <div class="video-progress-row">
+                    <div class="video-progress-bar" aria-hidden="true">
+                      <span id="video-preview-progress-fill" class="video-progress-fill"></span>
+                    </div>
+                    <span id="video-preview-progress-label" class="video-progress-label"></span>
+                  </div>
+
+                  <div id="video-preview-markers" class="video-preview-markers"></div>
+
+                  <div class="video-status-row">
+                    <span id="video-preview-status" class="badge caution">Ready</span>
+                    <p id="video-preview-note" class="video-preview-note"></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Creation</p>
+              <h2>Preview what you just built</h2>
+            </div>
+            <div class="creation-status">
+              <span id="creation-state" class="badge caution">Draft mode</span>
+              <span id="creation-time" class="creation-time"></span>
+            </div>
+          </div>
+
+          <div class="preview-grid">
+            <article class="creation-frame">
+              <div class="frame-topline">
+                <span id="frame-preset" class="pill"></span>
+                <span id="frame-runtime" class="pill"></span>
+              </div>
+              <p class="frame-kicker">Documentary system preview</p>
+              <h3 id="frame-title" class="frame-title"></h3>
+              <p id="frame-thesis" class="frame-thesis"></p>
+              <div id="frame-facts" class="frame-facts"></div>
+              <div class="frame-footer">
+                <div>
+                  <p class="frame-label">Opening move</p>
+                  <p id="frame-opening" class="frame-copy"></p>
+                </div>
+                <div>
+                  <p class="frame-label">Visual language</p>
+                  <p id="frame-language" class="frame-copy"></p>
+                </div>
+              </div>
+            </article>
+
+            <aside class="storyboard-card">
+              <div class="storyboard-summary">
+                <div>
+                  <p class="storyboard-label">Scenes</p>
+                  <strong id="storyboard-count"></strong>
+                </div>
+                <div>
+                  <p class="storyboard-label">Target</p>
+                  <strong id="storyboard-target"></strong>
+                </div>
+                <div>
+                  <p class="storyboard-label">Motion</p>
+                  <strong id="storyboard-motion"></strong>
+                </div>
+              </div>
+              <div id="storyboard-list" class="storyboard-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel pipeline-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">In Progress</p>
+              <h2>See what the maker is doing</h2>
+            </div>
+          </div>
+
+          <div class="pipeline-grid">
+            <article class="progress-card">
+              <div class="progress-topline">
+                <div>
+                  <p class="progress-label">Current step</p>
+                  <h3 id="progress-title">Waiting to create</h3>
+                </div>
+                <strong id="progress-percent" class="progress-percent">0%</strong>
+              </div>
+              <div class="progress-bar" aria-hidden="true">
+                <span id="progress-fill" class="progress-fill"></span>
+              </div>
+              <p id="progress-note" class="progress-note">
+                Press Create video to generate the blueprint and prepare the output package.
+              </p>
+              <div id="progress-steps" class="progress-steps"></div>
+            </article>
+
+            <article class="output-card">
+              <p class="progress-label">Output destination</p>
+              <h3>Where the output goes</h3>
+              <div class="output-destination">
+                <div class="destination-item">
+                  <p class="destination-label">Preview output</p>
+                  <p id="preview-destination" class="destination-value"></p>
+                </div>
+                <div class="destination-item">
+                  <p class="destination-label">Video file output</p>
+                  <code id="video-output-path" class="destination-code"></code>
+                </div>
+                <div class="destination-item">
+                  <p class="destination-label">Render command</p>
+                  <code id="video-output-command" class="destination-code"></code>
+                </div>
+                <div class="destination-item">
+                  <p class="destination-label">Current state</p>
+                  <p id="video-output-state" class="destination-value"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+          </div>
+        </section>
+
+        <section class="workspace-panel" data-workspace-panel="outputs">
+          <div class="workspace-grid outputs-grid">
+        <section class="panel output-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Outputs</p>
+              <h2>Take it into Codex or Remotion</h2>
+            </div>
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label="Output tabs">
+            <button class="tab is-active" data-tab="prompt" type="button">
+              Agent prompt
+            </button>
+            <button class="tab" data-tab="props" type="button">
+              props.json
+            </button>
+            <button class="tab" data-tab="workflow" type="button">
+              Workflow
+            </button>
+            <button class="tab" data-tab="api" type="button">
+              API
+            </button>
+          </div>
+
+          <div class="output-stack">
+            <section class="tab-panel is-active" data-panel="prompt">
+              <div class="output-actions">
+                <button class="ghost-button" data-copy-target="prompt-output" type="button">
+                  Copy prompt
+                </button>
+              </div>
+              <pre id="prompt-output" class="output-box"></pre>
+            </section>
+
+            <section class="tab-panel" data-panel="props">
+              <div class="output-actions">
+                <button class="ghost-button" data-copy-target="props-output" type="button">
+                  Copy JSON
+                </button>
+                <button class="ghost-button" id="download-props" type="button">
+                  Download props.json
+                </button>
+              </div>
+              <pre id="props-output" class="output-box"></pre>
+            </section>
+
+            <section class="tab-panel" data-panel="workflow">
+              <div class="output-actions">
+                <button class="ghost-button" data-copy-target="workflow-output" type="button">
+                  Copy runbook
+                </button>
+              </div>
+              <pre id="workflow-output" class="output-box"></pre>
+            </section>
+
+            <section class="tab-panel" data-panel="api">
+              <pre id="api-output" class="output-box"></pre>
+            </section>
+          </div>
+        </section>
+          </div>
+        </section>
+
+        <section class="workspace-panel" data-workspace-panel="machine">
+          <div class="workspace-grid machine-grid">
+        <section class="panel specs-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Machine fit</p>
+              <h2>Render readiness on this laptop</h2>
+            </div>
+            <button class="ghost-button" id="apply-laptop-preset" type="button">
+              Use 720p preset
+            </button>
+          </div>
+
+          <span id="readiness-badge" class="badge"></span>
+          <div class="specs-grid" id="specs-grid"></div>
+          <div class="verdict-card">
+            <h3>Verdict</h3>
+            <p id="specs-verdict"></p>
+          </div>
+        </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="scene-template">
+      <article class="scene-card">
+        <div class="scene-header">
+          <h3 class="scene-title"></h3>
+          <div class="scene-actions">
+            <button
+              class="icon-button duplicate-scene"
+              type="button"
+              aria-label="Duplicate scene"
+            >
+              Duplicate
+            </button>
+            <button class="icon-button remove-scene" type="button" aria-label="Remove scene">
+              Remove
+            </button>
+          </div>
+        </div>
+        <div class="scene-fields">
+          <label>
+            Beat label
+            <input class="scene-label" type="text" />
+          </label>
+          <label>
+            Length (seconds)
+            <input class="scene-duration" type="number" min="3" max="45" step="1" />
+          </label>
+        </div>
+        <label>
+          What happens in this beat?
+          <textarea class="scene-purpose" rows="3"></textarea>
+        </label>
+        <label>
+          Visual treatment
+          <textarea class="scene-visual" rows="3"></textarea>
+        </label>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
